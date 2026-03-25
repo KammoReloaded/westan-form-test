@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a Reseller — Westan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #e8601a;
+    --orange-dark: #c44d10;
+    --orange-light: rgba(232,96,26,0.08);
+    --black: #111111;
+    --text: #222222;
+    --mid: #666666;
+    --light: #999999;
+    --border: #e0e0e0;
+    --border-focus: #e8601a;
+    --bg: #ffffff;
+    --surface: #f8f8f8;
+    --surface-hover: #f3f3f3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Top orange bar matching Westan site */
+  .site-bar {
+    background: var(--orange);
+    height: 4px;
+    width: 100%;
+  }
+
+  /* Nav strip */
+  .site-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-nav-logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--black);
+    text-transform: uppercase;
+  }
+
+  .site-nav-logo span { color: var(--orange); }
+
+  .breadcrumb {
+    font-size: 12px;
+    color: var(--light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .breadcrumb a { color: var(--orange); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  .page-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 28px 100px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .header h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .header p {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 580px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.08s forwards;
+  }
+
+  .progress-steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .progress-step-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .step-track {
+    width: 100%;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .step-track-fill {
+    height: 100%;
+    width: 0;
+    background: var(--orange);
+    border-radius: 2px;
+    transition: width 0.45s ease;
+  }
+
+  .progress-step-item.active .step-track-fill { width: 100%; }
+  .progress-step-item.done .step-track-fill { width: 100%; }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--light);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .progress-step-item.active .step-label,
+  .progress-step-item.done .step-label { color: var(--orange); }
+
+  /* ── FORM PAGES ── */
+  .form-page {
+    display: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .form-page.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── SECTIONS ── */
+  .form-section {
+    margin-bottom: 36px;
+  }
+
+  .section-heading {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  /* ── GRID ── */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .field-grid.single { grid-template-columns: 1fr; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field.span-2 { grid-column: span 2; }
+
+  label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  label .req { color: var(--orange); margin-left: 2px; }
+  label .opt { color: var(--light); font-weight: 400; font-size: 12px; margin-left: 4px; }
+
+  /* ── INPUTS ── */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  select,
+  textarea {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 11px 14px;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+
+  input::placeholder, textarea::placeholder { color: #bbb; }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(232,96,26,0.1);
+  }
+
+  input.error { border-color: #e53935; box-shadow: 0 0 0 3px rgba(229,57,53,0.08); }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  textarea { resize: vertical; min-height: 90px; }
+
+  /* Phone row */
+  .phone-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .phone-prefix {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 10px;
+    display: flex;
+    align-items: center;
+    min-width: 80px;
+    transition: border-color 0.2s;
+  }
+
+  .phone-prefix select {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 13px;
+    padding: 0;
+    width: auto;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .phone-prefix select:focus { box-shadow: none; border: none; }
+  .phone-number-input { flex: 1; }
+
+  /* ── BRANDS CHECKLIST ── */
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .brand-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    user-select: none;
+    background: #fff;
+  }
+
+  .brand-check:hover {
+    border-color: #ccc;
+    background: var(--surface);
+  }
+
+  .brand-check input[type="checkbox"] { display: none; }
+
+  .check-box {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s;
+    background: #fff;
+  }
+
+  .brand-check input:checked ~ .check-box {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+
+  .check-box::after {
+    content: '';
+    width: 8px; height: 5px;
+    border-left: 1.5px solid white;
+    border-bottom: 1.5px solid white;
+    transform: rotate(-45deg) translateY(-1px);
+    display: none;
+  }
+
+  .brand-check input:checked ~ .check-box::after { display: block; }
+
+  .brand-check.selected {
+    border-color: var(--orange);
+    background: var(--orange-light);
+  }
+
+  .brand-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .brand-tag {
+    font-size: 10px;
+    color: var(--light);
+    display: block;
+    margin-top: 1px;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .form-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 32px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, opacity 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(232,96,26,0.25);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--orange-dark);
+    box-shadow: 0 4px 14px rgba(232,96,26,0.35);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--mid);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-ghost:hover { border-color: #bbb; color: var(--text); background: var(--surface); }
+
+  .btn .spinner {
+    width: 15px; height: 15px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+
+  .btn.loading .spinner { display: block; }
+  .btn.loading .btn-text { opacity: 0.7; }
+
+  /* ── RESULT PANEL ── */
+  .result-panel {
+    display: none;
+    margin-top: 36px;
+    border-radius: 10px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .result-panel.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .result-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .result-panel.approve .result-header { background: #f0faf4; border-bottom: 1px solid #c6ecd4; }
+  .result-panel.decline .result-header { background: #fff5f5; border-bottom: 1px solid #fdd; }
+  .result-panel.review .result-header { background: #fff8f3; border-bottom: 1px solid #fdd9c0; }
+
+  .result-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0; font-weight: 700;
+  }
+
+  .approve .result-icon { background: #d4f0e0; color: #16a34a; }
+  .decline .result-icon { background: #ffe0e0; color: #dc2626; }
+  .review .result-icon { background: #fde8d5; color: var(--orange); }
+
+  .result-verdict {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 3px;
+    letter-spacing: -0.01em;
+  }
+
+  .approve .result-verdict { color: #16a34a; }
+  .decline .result-verdict { color: #dc2626; }
+  .review .result-verdict { color: var(--orange); }
+
+  .result-sub {
+    font-size: 12px;
+    color: var(--light);
+    font-weight: 400;
+  }
+
+  .result-body {
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--mid);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .result-summary { margin-bottom: 16px; color: var(--text); }
+
+  .result-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .flag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .flag.pos { background: #edfaf3; color: #16a34a; border: 1px solid #bbf0d0; }
+  .flag.neg { background: #fff5f5; color: #dc2626; border: 1px solid #fcc; }
+  .flag.neu { background: var(--surface); color: var(--mid); border: 1px solid var(--border); }
+
+  /* ── PRIVACY NOTE ── */
+  .privacy-note {
+    font-size: 12px;
+    color: var(--light);
+    line-height: 1.65;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: #222;
+    color: #999;
+    text-align: center;
+    font-size: 12px;
+    padding: 20px 28px;
+    margin-top: 60px;
+  }
+
+  .site-footer a { color: var(--orange); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 620px) {
+    .field-grid { grid-template-columns: 1fr; }
+    .field.span-2 { grid-column: span 1; }
+    .brands-grid { grid-template-columns: 1fr 1fr; }
+    .site-nav { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-bar"></div>
+<div class="site-nav">
+  <div class="site-nav-logo">Westan<span>.</span></div>
+  <div class="breadcrumb">
+    <a href="#">Home</a>
+    <span>›</span>
+    <span>Become A Reseller</span>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Get started with Westan today</h1>
+    <p>Interested in becoming a reseller? See how we can help you achieve your goals. Submit your contact details and some basic information about your business, and one of our expert sales team will get in touch with you soon.</p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-steps">
+      <div class="progress-step-item active" id="step1bar">
+        <div class="step-track"><div class="step-track-fill"></div></div>
+        <div class="step-label" id="step1label">Your Details</div>
+      </div>
+      <div class="progress-step-item" id="step2bar">
+        <div class="step-track"><div class="step-track-fill"></div></div>
+        <div class="step-label" id="step2label">About Your Business</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PAGE 1 — YOUR DETAILS
+  ══════════════════════════════════════════ -->
+  <div class="form-page active" id="page1">
+
+    <div class="form-section">
+      <div class="section-heading">Your Details</div>
+      <div class="field-grid">
+
+        <div class="field span-2">
+          <label>Country of Trade <span class="req">*</span></label>
+          <select id="countryOfTrade">
+            <option value="">Select country...</option>
+            <option value="AU">Australia</option>
+            <option value="NZ">New Zealand</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>First Name <span class="req">*</span></label>
+          <input type="text" id="firstName" placeholder="Jane">
+        </div>
+
+        <div class="field">
+          <label>Last Name <span class="req">*</span></label>
+          <input type="text" id="lastName" placeholder="Smith">
+        </div>
+
+        <div class="field">
+          <label>Job Title <span class="req">*</span></label>
+          <input type="text" id="jobTitle" placeholder="e.g. Director, Sales Manager">
+        </div>
+
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="jane@company.com.au">
+        </div>
+
+        <div class="field">
+          <label>Phone Number <span class="req">*</span></label>
+          <div class="phone-row">
+            <div class="phone-prefix">
+              <select id="phonePrefix">
+                <option value="+61">AU +61</option>
+                <option value="+64">NZ +64</option>
+              </select>
+            </div>
+            <input type="tel" id="phoneNumber" class="phone-number-input" placeholder="400 000 000">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>State / Region <span class="req">*</span></label>
+          <select id="stateRegion">
+            <option value="">Select...</option>
+            <optgroup label="Australia">
+              <option>ACT</option>
+              <option>NSW</option>
+              <option>NT</option>
+              <option>QLD</option>
+              <option>SA</option>
+              <option>TAS</option>
+              <option>VIC</option>
+              <option>WA</option>
+            </optgroup>
+            <optgroup label="New Zealand">
+              <option>Auckland</option>
+              <option>Bay of Plenty</option>
+              <option>Canterbury</option>
+              <option>Gisborne</option>
+              <option>Hawke's Bay</option>
+              <option>Manawatu-Whanganui</option>
+              <option>Marlborough</option>
+              <option>Nelson</option>
+              <option>Northland</option>
+              <option>Otago</option>
+              <option>Southland</option>
+              <option>Taranaki</option>
+              <option>Tasman</option>
+              <option>Waikato</option>
+              <option>Wellington</option>
+              <option>West Coast</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field span-2">
+          <label>Your Westan Contact <span style="color:var(--mid);font-weight:300;text-transform:none;letter-spacing:0;">(if you are already speaking to us)</span></label>
+          <input type="text" id="westanContact" placeholder="e.g. Matt Lynch">
+        </div>
+
+      </div>
+    </div>
+
+    <div class="form-nav">
+      <div></div>
+      <button class="btn btn-primary" onclick="goToPage2()">
+        <span class="btn-text">Next</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PAGE 2 — ABOUT YOUR BUSINESS
+  ══════════════════════════════════════════ -->
+  <div class="form-page" id="page2">
+
+    <div class="form-section">
+      <div class="section-heading">About Your Business</div>
+      <div class="field-grid">
+
+        <div class="field">
+          <label>Company Name <span class="req">*</span></label>
+          <input type="text" id="companyName" placeholder="e.g. AV Solutions Pty Ltd">
+        </div>
+
+        <div class="field">
+          <label>ABN / NZBN <span class="req">*</span></label>
+          <input type="text" id="abn" placeholder="e.g. 12 345 678 901">
+        </div>
+
+        <div class="field">
+          <label>Website URL</label>
+          <input type="url" id="website" placeholder="https://yourcompany.com.au">
+        </div>
+
+        <div class="field">
+          <label>Number of Employees <span class="req">*</span></label>
+          <select id="employees">
+            <option value="">Select...</option>
+            <option>1</option>
+            <option>2–5</option>
+            <option>6–15</option>
+            <option>16–50</option>
+            <option>51–100</option>
+            <option>100+</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-heading">Brands of Interest <span style="color:var(--orange);font-size:14px;">*</span></div>
+      <div class="brands-grid" id="brandsGrid">
+        <!-- AU + shared brands -->
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Audio Pro">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Audio Pro</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Aurora Signage">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Aurora Signage</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Classe">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Classe</span><span class="brand-tag">NZ only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Definitive Technology">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Definitive Technology</span><span class="brand-tag">NZ only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Denon">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Denon</span><span class="brand-tag">NZ only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Epson">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Epson</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Focal">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Focal</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Focal Car Audio">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Focal Car Audio</span><span class="brand-tag">NZ only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Fusion Signage">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Fusion Signage</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Klipsch">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Klipsch</span><span class="brand-tag">AU only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Kramer">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Kramer</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Marantz">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Marantz</span><span class="brand-tag">NZ only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Naim">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Naim</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Onkyo">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Onkyo</span><span class="brand-tag">AU only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Philips Professional TV">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Philips Professional TV</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Philips Signage Solutions">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Philips Signage Solutions</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Pioneer">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Pioneer</span><span class="brand-tag">AU only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Polk Audio">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Polk Audio</span><span class="brand-tag">NZ only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Samsung">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Samsung</span><span class="brand-tag">AU only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Sonos">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Sonos</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="TCL">
+          <div class="check-box"></div>
+          <div><span class="brand-name">TCL</span><span class="brand-tag">AU only</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Verdante">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Verdante</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Videri">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Videri</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Vogels">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Vogels</span></div>
+        </label>
+        <label class="brand-check" onclick="toggleBrand(this)">
+          <input type="checkbox" value="Whatmough">
+          <div class="check-box"></div>
+          <div><span class="brand-name">Whatmough</span></div>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-heading">Purchase Profile</div>
+      <div class="field-grid">
+
+        <div class="field span-2">
+          <label>Expected Annual Purchases <span class="req">*</span></label>
+          <select id="annualPurchases">
+            <option value="">Select range...</option>
+            <option>Under $10,000</option>
+            <option>$10,000 – $25,000</option>
+            <option>$25,000 – $50,000</option>
+            <option>$50,000 – $100,000</option>
+            <option>$100,000 – $250,000</option>
+            <option>$250,000 – $500,000</option>
+            <option>$500,000+</option>
+          </select>
+        </div>
+
+        <div class="field span-2">
+          <label>Tell us about your business <span style="color:var(--mid);font-weight:300;text-transform:none;letter-spacing:0;">(optional — helps us assess your application faster)</span></label>
+          <textarea id="businessDescription" placeholder="What type of projects do you work on? Who are your typical clients? What AV products or categories do you currently work with?"></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="privacy-note">
+      In order to provide you the content requested, we need to store and process your personal data. Westan Australia Pty Ltd is committed to protecting and respecting your privacy, and we'll only use your personal information to provide information on the products and services you requested from us. By submitting this form, you consent to us storing your personal data and contacting you.
+    </div>
+
+    <div class="form-nav">
+      <button class="btn btn-ghost" onclick="goToPage1()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11 7H3M7 3L3 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="btn-text">Back</span>
+      </button>
+      <button class="btn btn-primary" id="submitBtn" onclick="submitApplication()">
+        <div class="spinner"></div>
+        <span class="btn-text">Submit Application</span>
+      </button>
+    </div>
+
+    <!-- AI RESULT -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-header">
+        <div class="result-icon" id="resultIcon"></div>
+        <div class="result-meta">
+          <div class="result-verdict" id="resultVerdict"></div>
+          <div class="result-sub" id="resultSub"></div>
+        </div>
+      </div>
+      <div class="result-body">
+        <p class="result-summary" id="resultSummary"></p>
+        <div class="result-flags" id="resultFlags"></div>
+      </div>
+    </div>
+
+  </div><!-- /page2 -->
+
+</div><!-- /page-wrap -->
+
+<div class="site-footer">
+  © 2026 <strong style="color:#ccc;">Westan Australia Pty Ltd</strong> &nbsp;·&nbsp; ABN: 40 111 699 819 &nbsp;·&nbsp; <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Use</a>
+</div>
+
+<script>
+  // ── BRAND TOGGLE ──
+  function toggleBrand(label) {
+    const cb = label.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    label.classList.toggle('selected', cb.checked);
+  }
+
+  function getSelectedBrands() {
+    return Array.from(document.querySelectorAll('#brandsGrid input:checked'))
+      .map(cb => cb.value);
+  }
+
+  // ── PAGE NAVIGATION ──
+  function goToPage2() {
+    // Validate page 1
+    const req = ['countryOfTrade','firstName','lastName','jobTitle','email','stateRegion'];
+    let ok = true;
+    req.forEach(id => {
+      const el = document.getElementById(id);
+      const val = el.value.trim();
+      if (!val) { el.classList.add('error'); ok = false; }
+      else el.classList.remove('error');
+    });
+    const phone = document.getElementById('phoneNumber');
+    if (!phone.value.trim()) { phone.classList.add('error'); ok = false; }
+    else phone.classList.remove('error');
+
+    if (!ok) { alert('Please complete all required fields before continuing.'); return; }
+
+    document.getElementById('page1').classList.remove('active');
+    document.getElementById('page2').classList.add('active');
+
+    document.getElementById('step1bar').classList.remove('active');
+    document.getElementById('step1bar').classList.add('done');
+    document.getElementById('step2bar').classList.add('active');
+    document.getElementById('step1label').classList.remove('active');
+    document.getElementById('step2label').classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goToPage1() {
+    document.getElementById('page2').classList.remove('active');
+    document.getElementById('page1').classList.add('active');
+
+    document.getElementById('step2bar').classList.remove('active');
+    document.getElementById('step1bar').classList.remove('done');
+    document.getElementById('step1bar').classList.add('active');
+    document.getElementById('step2label').classList.remove('active');
+    document.getElementById('step1label').classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── SUBMIT + ASSESS ──
+  async function submitApplication() {
+    // Validate page 2
+    const req2 = ['companyName','abn','employees','annualPurchases'];
+    let ok = true;
+    req2.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { el.classList.add('error'); ok = false; }
+      else el.classList.remove('error');
+    });
+
+    const brands = getSelectedBrands();
+    if (brands.length === 0) {
+      ok = false;
+      alert('Please select at least one brand of interest.');
+      return;
+    }
+
+    if (!ok) { alert('Please complete all required fields.'); return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    const data = {
+      country: document.getElementById('countryOfTrade').value,
+      firstName: document.getElementById('firstName').value,
+      lastName: document.getElementById('lastName').value,
+      jobTitle: document.getElementById('jobTitle').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phonePrefix').value + ' ' + document.getElementById('phoneNumber').value,
+      state: document.getElementById('stateRegion').value,
+      westanContact: document.getElementById('westanContact').value,
+      companyName: document.getElementById('companyName').value,
+      abn: document.getElementById('abn').value,
+      website: document.getElementById('website').value,
+      employees: document.getElementById('employees').value,
+      brands: brands,
+      annualPurchases: document.getElementById('annualPurchases').value,
+      description: document.getElementById('businessDescription').value,
+    };
+
+    // ⚙️  Set this to your deployed Azure Function URL
+    const FUNCTION_URL = 'https://newcustomerprocess-g0h4ecgwckakc7h2.australiaeast-01.azurewebsites.net/api/AssessApplication';
+
+    try {
+      const response = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) throw new Error(`Server error: ${response.status}`);
+
+      const assessment = await response.json();
+      showResult(assessment);
+
+    } catch (err) {
+      console.error(err);
+      alert('Something went wrong with the assessment. Please try again.');
+    } finally {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    }
+  }
+
+  function showResult(a) {
+    const panel = document.getElementById('resultPanel');
+    const v = a.verdict;
+
+    panel.className = 'result-panel ' + v.toLowerCase();
+
+    const icons = { APPROVE: '✓', DECLINE: '✕', REVIEW: '⚑' };
+    const labels = { APPROVE: 'Recommended for Approval', DECLINE: 'Application Declined', REVIEW: 'Manual Review Required' };
+    const subs = { APPROVE: 'Trade account — proceed to onboarding', DECLINE: 'Does not meet trade criteria', REVIEW: 'Additional verification needed' };
+
+    document.getElementById('resultIcon').textContent = icons[v];
+    document.getElementById('resultVerdict').textContent = labels[v];
+    document.getElementById('resultSub').textContent = subs[v];
+    document.getElementById('resultSummary').textContent = a.summary;
+
+    const flags = document.getElementById('resultFlags');
+    flags.innerHTML = '';
+
+    (a.positives || []).forEach(p => {
+      flags.innerHTML += `<span class="flag pos">✓ ${p}</span>`;
+    });
+    (a.concerns || []).forEach(c => {
+      flags.innerHTML += `<span class="flag neg">⚠ ${c}</span>`;
+    });
+    if (a.nextStep) {
+      flags.innerHTML += `<span class="flag neu" style="margin-top:10px;width:100%;border-radius:4px;padding:8px 12px;">→ ${a.nextStep}</span>`;
+    }
+    flags.innerHTML += `<span class="flag neu">Confidence: ${a.confidence}</span>`;
+
+    panel.style.display = 'block';
+    requestAnimationFrame(() => setTimeout(() => {
+      panel.classList.add('show');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 30));
+  }
+</script>
+</body>
+</html>
